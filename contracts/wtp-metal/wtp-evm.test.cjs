@@ -8,7 +8,7 @@ const ganache = require('ganache');
 const { BrowserProvider, ContractFactory, ZeroAddress, keccak256 } = require('ethers');
 
 const source = readFileSync(join(__dirname, 'WTP.sol'), 'utf8');
-const unit = 1_000_000n;
+const unit = 10n ** 18n;
 const gasLimit = 2_000_000n;
 
 function compile() {
@@ -91,7 +91,7 @@ test('WTP Solidity bytecode on an in-process EVM', async t => {
       const { contract, receipt } = deployment;
       assert.notEqual(await vm.provider.getCode(await contract.getAddress()), '0x');
       assert.equal(await contract.symbol(), symbol);
-      assert.equal(await contract.decimals(), 6n);
+      assert.equal(await contract.decimals(), 18n);
       assert.equal(await contract.cap(), cap);
       assert.equal(await contract.restricted(), restricted);
       assert.equal(await contract.admin(), admin.address);
@@ -164,6 +164,16 @@ test('WTP Solidity bytecode on an in-process EVM', async t => {
     await mined(sec.setPaused(false));
     await mined(sec.connect(alice).transfer(bob.address, unit));
     assert.equal(await sec.balanceOf(bob.address), 26n * unit);
+  });
+
+  await t.test('A single base unit can move without rounding at 18 decimals', async () => {
+    for (const token of [util, sec]) {
+      const before = await token.balanceOf(bob.address);
+      const supply = await token.totalSupply();
+      await mined(token.connect(alice).transfer(bob.address, 1n));
+      assert.equal(await token.balanceOf(bob.address), before + 1n);
+      assert.equal(await token.totalSupply(), supply);
+    }
   });
 
   await t.test('Both supply caps are reachable exactly and reject one more base unit', async () => {

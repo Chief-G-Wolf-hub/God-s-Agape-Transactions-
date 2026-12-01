@@ -5,7 +5,7 @@ The suite compiles WTP.sol with Solidity 0.8.24 for Paris and executes both vari
 on in-process Ganache using synthetic accounts and chain ID 1740. It writes
 `WTP.compiled.json` for local review.
 
-The caps are 50,000,000 WTPUTIL and 500,000 WTPSEC at six decimals. These are per-network
+The caps are 50,000,000 WTPUTIL and 500,000 WTPSEC at 18 decimals. These are per-network
 caps. The suite covers constructor chain gating, permissions, supply invariants,
 restricted transfers, delegated transfers, revocation, and pause. The Solidity
 contract targets the test configuration and has no production deployment workflow.

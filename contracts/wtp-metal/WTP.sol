@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 // Isolated testnet prototype; not audited or production ready.
 contract WTP {
- string public name; string public symbol; uint8 public constant decimals=6;
+ string public name; string public symbol; uint8 public constant decimals=18;
  uint256 public immutable cap; uint256 public totalSupply; address public immutable admin;
  bool public immutable restricted; bool public paused;
  mapping(address=>uint256) public balanceOf;

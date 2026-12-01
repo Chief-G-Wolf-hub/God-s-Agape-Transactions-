@@ -6,15 +6,15 @@ This testnet review candidate uses the official XPR AssemblyScript SDK and the s
 
 | Item | Value |
 | --- | --- |
-| Symbol and precision | WTPSEC, six decimals |
+| Symbol and precision | WTPSEC, precision 4 |
 | WTPSEC program maximum | 1,000,000 across both approved networks |
-| Proposed XPR ceiling | 500,000 WTPSEC, based on the December 1 prototype's half-per-network allocation |
+| XPR ceiling | 500,000 WTPSEC (5,000,000,000 base units) |
 | Configured cap | A positive amount up to the XPR ceiling. Set once and immutable under this contract code |
 | Mint destination | The registered issuer account. Distribution uses the restricted transfer action |
 | Revocation | Blocks sending and receiving immediately. Existing balances stay in the holder's account |
 | Supply accounting | Transfers conserve supply. No retirement, seizure, recovery, delegation or bridge action is implemented |
 
-The reviewed `wtp_testnet.zip` contains a Metal L2 Solidity prototype with a 500,000 WTPSEC cap and six decimals, plus an offline Python model that doubles the per-network cap for the program total. The XPR ceiling is a proposed interpretation of that allocation. It needs owner confirmation before any network use. This contract tracks supply under its own contract account only. The issuer must reconcile the approved XPR and Metal L2 allocations before signing issuance on either network. WTPUTIL is outside this change.
+The approved test configuration allocates 500,000 WTPSEC to each network, with precision 4 on XPR and 18 decimals on the EVM. This contract tracks supply under its own contract account only. The issuer must reconcile the approved XPR and Metal L2 allocations before signing issuance on either network. WTPUTIL is outside this change.
 
 ## Authority and policy
 
@@ -43,7 +43,7 @@ Dependencies are pinned in `package-lock.json`. The install needs package regist
 
 ## Decisions before any network work
 
-1. Confirm the final per-network allocation and precision. Identify the exact XPR testnet contract account and verify whether WTPSEC already exists there, including issuer, precision, current and maximum supply, code and signing authority. The ticker alone is insufficient.
+1. Identify the exact XPR testnet contract account and verify whether WTPSEC already exists there, including issuer, precision, current and maximum supply, code and signing authority. The ticker alone is insufficient.
 2. Approve the governance and contract upgrade policy. Verify actual permission and multisig behavior, RAM funding and measured resource needs on a separately authorized environment. Review the exact WASM and ABI independently.
 3. Confirm how the off-chain eligibility register handles onboarding, changes, revocation, restricted resales and records. An on-chain allowlist enforces account eligibility only. Counsel must assess classification, registration or exemptions, resale restrictions and applicable state requirements based on the actual offering and transfer program.
 4. Record distinct approvals for GitHub publication, buying network resources, deployment and minting.

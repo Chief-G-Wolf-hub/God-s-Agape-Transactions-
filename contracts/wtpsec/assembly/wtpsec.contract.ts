@@ -3,8 +3,8 @@ import {
     check, hasAuth, isAccount, requireAuth, requireRecipient,
 } from "proton-tsc";
 
-const WTPSEC = new Symbol("WTPSEC", 6);
-const XPR_CAP_UNITS: i64 = 500_000_000_000;
+const WTPSEC = new Symbol("WTPSEC", 4);
+const XPR_CAP_UNITS: i64 = 5_000_000_000;
 
 @table("accounts")
 export class Balance extends Table {
@@ -207,7 +207,7 @@ export class Wtpsec extends Contract {
     }
 
     private requireSymbol(symbol: Symbol): void {
-        check(symbol == WTPSEC, "expected WTPSEC with six decimals");
+        check(symbol == WTPSEC, "expected WTPSEC with four decimals");
     }
 
     private validateQuantity(quantity: Asset): void {
