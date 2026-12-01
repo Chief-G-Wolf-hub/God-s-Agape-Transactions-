@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "ethers": "6.13.5",
+    "ganache": "7.9.2",
+    "solc": "0.8.24"
+  },
+  "name": "wtp-metal-local-qa",
+  "scripts": {
+    "test": "node --test wtp-evm.test.cjs"
+  },
+  "private": true
+}

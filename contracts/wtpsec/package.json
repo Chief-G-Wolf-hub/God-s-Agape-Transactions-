@@ -1,0 +1,16 @@
+{
+  "name": "wtpsec-xpr",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "proton-asc assembly/wtpsec.contract.ts",
+    "test": "npm run build && node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "@greymass/eosio": "0.5.5",
+    "@proton/vert": "0.3.24",
+    "proton-asc": "0.2.149",
+    "proton-tsc": "0.3.58",
+    "typescript": "4.9.5"
+  }
+}
